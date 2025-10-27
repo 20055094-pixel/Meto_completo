@@ -1,0 +1,1390 @@
+/*
+   1. VARIABILI GLOBALI E RESET DI BASE
+   — Palette, tipografia e costanti riutilizzate
+*/
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --primary-color: #667eea;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --success-color: #28a745;
+    --text-color: #333;
+    --bg-color: #f9f8fa;
+    --white: #ffffff;
+    --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-md: 0 5px 20px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.2);
+    --border-radius: 15px;
+    --transition: all 0.3s ease;
+    --section-gap: clamp(1.5rem, 3%, 3rem);
+    --layout-gap: clamp(1rem, 2.5%, 2rem);
+    --card-min-width: clamp(240px, 30vw, 320px);
+    --card-compact-width: clamp(220px, 28vw, 280px);
+    --card-wide-width: clamp(280px, 32vw, 380px);
+    font-size: 80%;
+}
+
+/* Reset minimo per eliminare margini/padding predefiniti */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Impostazioni tipografiche e colore di sfondo */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+/*
+   2. SISTEMA MULTI-COLUMN
+   — Utilities per colonne responsive usate in molte pagine
+*/
+
+/* 2.1 Layout con numero fisso di colonne */
+.multi-column-2 {
+    column-count: 2;
+    column-gap: var(--layout-gap);
+    padding: clamp(1rem, 3%, 1.5rem);
+}
+
+.multi-column-3 {
+    column-count: 3;
+    column-gap: var(--layout-gap);
+    padding: clamp(1rem, 3%, 1.5rem);
+}
+
+.multi-column-4 {
+    column-count: 4;
+    column-gap: clamp(1rem, 3%, 1.5rem);
+    padding: clamp(1rem, 3%, 1.5rem);
+}
+
+/* 2.2 Layout che adattano la larghezza minima della colonna */
+.multi-column {
+    column-width: var(--card-min-width);
+    column-gap: var(--layout-gap);
+    padding: clamp(1rem, 3%, 1.5rem);
+}
+
+.multi-column-compact {
+    column-width: var(--card-compact-width);
+    column-gap: clamp(1rem, 3%, 1.5rem);
+    padding: clamp(1rem, 3%, 1.5rem);
+}
+
+.multi-column-masonry {
+    column-count: 3;
+    column-gap: var(--layout-gap);
+    padding: clamp(1rem, 3%, 1.5rem);
+}
+
+/* 2.3 Evita che le card vengano spezzate quando usate in colonne */
+.multi-column > *,
+.multi-column-2 > *,
+.multi-column-3 > *,
+.multi-column-4 > *,
+.multi-column-compact > *,
+.multi-column-masonry > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 2rem;
+    display: inline-block;
+    width: 100%;
+}
+
+/*
+   3. HEADER E NAVIGAZIONE (Flexbox sticky)
+   — Barra superiore, branding e menu contestuali
+*/
+.navbar {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 1rem clamp(1.5rem, 2.5%, 2rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-brand h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: clamp(1.2rem, 2.5%, 2rem);
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+/*
+   4. LAYOUT PRINCIPALE E HERO
+   — Wrapper generale e sezione introduttiva
+*/
+main {
+    min-height: calc(100vh - 120px);
+    padding: clamp(1.5rem, 2.5%, 2.5rem);
+}
+
+.hero-section {
+    text-align: center;
+    padding: clamp(1.5rem, 3.5%, 2.5rem);
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border-radius: 15px;
+    margin-bottom: var(--section-gap);
+}
+
+.hero-section h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/*
+   5. SEZIONI ADMIN (liste, form e card)
+   — Layout a colonne per categorie/ingredienti
+*/
+.admin-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4%, 2rem);
+}
+
+.form-container {
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    padding: clamp(1.5rem, 4%, 2rem);
+    margin: 2rem 0;
+}
+
+.form-container h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+/* Lista di card amministrative impaginate automaticamente */
+.admin-list {
+    column-width: clamp(260px, 28vw, 350px);
+    column-gap: clamp(1rem, 3%, 1.5rem);
+    margin-top: 2rem;
+}
+
+.admin-list > * {
+    break-inside: avoid;
+    margin-bottom: clamp(1rem, 4%, 1.5rem);
+    display: inline-block;
+    width: 100%;
+}
+
+/* Card riutilizzate per categorie/ingredienti con azioni */
+.admin-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: clamp(1.2rem, 4%, 1.5rem);
+    transition: box-shadow 0.3s ease;
+}
+
+.admin-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.admin-card h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--primary-color);
+}
+
+.admin-card p {
+    margin: 0.5rem 0;
+    color: #666;
+}
+
+.admin-card-actions {
+    display: flex;
+    gap: clamp(0.5rem, 3%, 0.75rem);
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.admin-card-actions button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/*
+   6. CARD RICETTE E GRIGLIA A COLONNE
+   — Card responsive usate in home/lista
+*/
+.recipes-grid {
+    column-width: var(--card-min-width);
+    column-gap: var(--layout-gap);
+    padding: clamp(1rem, 2.5%, 1.5rem) 0;
+    min-height: 200px;
+}
+
+.recipes-grid > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: clamp(1.5rem, 5%, 2rem);
+    display: inline-block;
+    width: 100%;
+}
+
+/* Card con immagine, metadati e stato hover */
+.recipe-card {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    border-color: var(--primary-color);
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.recipe-card-content {
+    padding: clamp(1rem, 5%, 1.5rem);
+}
+
+.recipe-card-content h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.recipe-meta {
+    display: flex;
+    gap: clamp(0.75rem, 3%, 1rem);
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.recipe-meta span {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem clamp(0.6rem, 3%, 0.8rem);
+    background: #e5e2e9;
+    border-radius: 20px;
+    border: 1px solid #dee2e6;
+}
+
+.recipe-meta span:first-child {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+/* Varianti di densità della griglia ricette */
+.recipes-grid.compact {
+    column-width: var(--card-compact-width);
+    column-gap: clamp(0.75rem, 2.5%, 1.25rem);
+}
+
+.recipes-grid.wide {
+    column-width: var(--card-wide-width);
+    column-gap: clamp(1.5rem, 4.5%, 2.5rem);
+}
+
+/*
+   7. DASHBOARD UTENTE
+   — KPI card, capabilities e azioni contestuali
+*/
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 3.5%, 2.5rem);
+}
+
+.dashboard-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(240px, 28vw, 300px), 1fr));
+    gap: var(--layout-gap);
+    margin: clamp(1.5rem, 5%, 2rem) 0;
+}
+
+.dashboard-sections > * {
+    width: 100%;
+}
+
+/* Card statistiche con hover elevato */
+.dashboard-card {
+    background: var(--white);
+    padding: clamp(1.5rem, 4%, 2rem);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp(220px, 24vw, 260px);
+    max-height: clamp(220px, 24vw, 260px);
+    height: clamp(220px, 24vw, 260px);
+    gap: clamp(0.75rem, 3%, 1rem);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.dashboard h2 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.dashboard-card h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.dashboard-card > div {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #667eea;
+    margin: 1.5rem 0;
+}
+
+.dashboard-card > *:last-child {
+    margin-top: auto;
+}
+
+/* Pulsanti rapidi della dashboard allineati con flex */
+.dashboard-actions {
+    display: flex;
+    gap: clamp(0.75rem, 3%, 1rem);
+    justify-content: center;
+    margin-top: clamp(1.5rem, 4%, 2rem);
+    flex-wrap: wrap;
+}
+
+/* Lista permessi/azioni disponibili per il ruolo */
+.capabilities-grid {
+    column-width: var(--card-compact-width);
+    column-gap: clamp(1rem, 3%, 1.5rem);
+    margin-top: 1rem;
+}
+
+.capabilities-grid > * {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Singola capability con stato attivo/disabilitato */
+.capability-item {
+    background: #f8f9fa;
+    padding: clamp(0.9rem, 3%, 1.2rem) clamp(1rem, 4%, 1.5rem);
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 3.5%, 1rem);
+    transition: all 0.3s ease;
+}
+
+.capability-item:hover:not(.disabled) {
+    transform: translateX(5px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.capability-item.disabled {
+    border-left-color: #ccc;
+    background: #f0f0f0;
+}
+
+.capability-item span:last-child {
+    margin-left: auto;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/*
+   8. LISTA RICETTE CON SIDEBAR FILTRI
+   — Layout misto flex + multi-column per desktop
+*/
+.recipes-page {
+    display: flex;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: clamp(1rem, 3%, 1.5rem);
+    gap: clamp(1.5rem, 4%, 2rem);
+}
+
+/* Colonna sinistra con filtri persistenti */
+.filters-sidebar {
+    background: var(--white);
+    padding: clamp(1.25rem, 3%, 1.5rem);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    width: clamp(220px, 25%, 280px);
+    flex: 0 1 clamp(220px, 25%, 300px);
+    height: fit-content;
+    position: sticky;
+    top: 6rem;
+}
+
+.recipes-main-content {
+    flex: 1;
+}
+
+.filters-sidebar h3 {
+    margin-bottom: 1rem;
+    color: #333;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 0.5rem;
+}
+
+/* Gruppi di filtri (label + input/select) */
+.filter-group {
+    margin-bottom: 1rem;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+/* Pulsanti applica/pulisci e info aggiuntive */
+.filter-actions {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 3%, 0.75rem);
+    margin-top: clamp(1.2rem, 4%, 1.5rem);
+}
+
+.filter-actions button {
+    width: 100%;
+}
+
+.filter-info {
+    margin-top: 1rem;
+    padding: clamp(0.7rem, 3%, 0.9rem);
+    background: #f0f7ff;
+    border-radius: 8px;
+    border-left: 3px solid #667eea;
+}
+
+.filter-info small {
+    color: #555;
+    line-height: 1.4;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.95rem;
+    margin-top: 0.3rem;
+}
+
+/*
+   9. DETTAGLIO RICETTA
+   — Hero con immagine, contenuto a colonne e sezioni info
+*/
+.recipe-detail {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+/* Barra superiore con immagine di copertina */
+.recipe-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: clamp(1.5rem, 4%, 2.5rem);
+    text-align: center;
+}
+
+.recipe-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Corpo principale a due colonne (testo + info laterali) */
+.recipe-content {
+    column-width: clamp(320px, 36vw, 400px);
+    column-gap: clamp(2rem, 6%, 3rem);
+    padding: clamp(1.5rem, 4%, 2.5rem);
+}
+
+.recipe-content > * {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Box informativo laterale con gradient */
+.recipe-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.recipe-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Griglia veloce per tempi di preparazione/cottura */
+.recipe-times {
+    column-count: 3;
+    column-gap: clamp(0.75rem, 2.5%, 1.25rem);
+}
+
+.recipe-times > * {
+    break-inside: avoid;
+    display: inline-block;
+    width: 100%;
+}
+
+.time-info {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.time-info .label {
+    display: block;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+/* Lista ingredienti trascinabile con feedback visivi */
+.ingredients-sortable {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: clamp(0.9rem, 3%, 1.2rem);
+}
+
+.ingredient-item {
+    background: white;
+    padding: clamp(0.7rem, 3%, 0.9rem) clamp(0.8rem, 3.5%, 1rem);
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.ingredient-item[draggable="true"] {
+    cursor: move;
+    user-select: none;
+}
+
+.ingredient-item[draggable="true"]:hover {
+    transform: translateX(5px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background: #f8f9fa;
+    border-left-color: #764ba2;
+}
+
+.ingredient-item[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+.ingredient-item:not([draggable="true"]):hover {
+    background: #fafafa;
+}
+
+.ingredient-item.dragging {
+    opacity: 0.4;
+    transform: rotate(2deg) scale(0.98);
+    cursor: grabbing;
+    background: #e3f2fd;
+    border-left-color: #2196f3;
+}
+
+.ingredient-item.drag-over {
+    border-top: 3px solid #28a745;
+    margin-top: 0.8rem;
+    background: #f0fff4;
+}
+
+.ingredient-item[draggable="true"]::before {
+    content: '⋮⋮';
+    color: #999;
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* Blocco istruzioni con sfondo neutro */
+.instructions-section {
+    background: #f9f9f9;
+    padding: clamp(1.2rem, 4%, 1.8rem);
+    border-radius: 10px;
+}
+
+.instructions-section h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+/*
+   10. BOTTONI E AZIONI CONDIVISE
+   — Palette coerente per CTA e tasti contestuali
+*/
+.btn-primary, .btn-secondary, .btn-warning, .btn-danger {
+    padding: clamp(0.6rem, 3%, 0.75rem) clamp(1.2rem, 5%, 1.5rem);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #212529;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-primary:hover, .btn-secondary:hover, 
+.btn-warning:hover, .btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.delete-card {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.recipe-actions {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 3%, 0.75rem);
+}
+
+#recipe-owner-actions {
+    display: flex;
+    gap: clamp(0.5rem, 3%, 0.75rem);
+}
+
+.dashboard #chef-actions .btn-primary {
+    padding: clamp(0.5rem, 2.5%, 0.75rem) clamp(1rem, 4%, 1.25rem);
+    font-size: clamp(0.9rem, 2.8vw, 1.05rem);
+}
+
+/*
+   11. FORM (CREA/MODIFICA RICETTE)
+   — Uso estensivo di colonne per ridurre altezza dello scroll
+*/
+.recipe-form {
+    background: white;
+    padding: clamp(1.5rem, 4.5%, 2.5rem);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.recipe-form-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4%, 2rem) clamp(1rem, 3%, 1.5rem);
+}
+
+.form-group {
+    margin-bottom: clamp(1rem, 4%, 1.5rem);
+}
+
+/* Righe di form sdoppiate in due colonne su desktop */
+.form-row {
+    column-count: 2;
+    column-gap: clamp(1rem, 4%, 1.5rem);
+}
+
+.form-row > * {
+    break-inside: avoid;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: clamp(1rem, 4%, 1.5rem);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Ingredient row - necessita Grid per allineamento preciso */
+.ingredient-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: clamp(0.6rem, 2.5%, 1rem);
+    margin-bottom: 0.8rem;
+    align-items: end;
+}
+
+.form-actions {
+    display: flex;
+    gap: clamp(0.75rem, 3%, 1.25rem);
+    margin-top: clamp(1.5rem, 4%, 2rem);
+    justify-content: center;
+}
+
+/*
+   12. RECENSIONI E SISTEMA DI STELLE
+   — Lista multi-colonna + input stellato per nuove review
+*/
+.reviews-section {
+    margin-top: 3rem;
+    padding: clamp(1.5rem, 4%, 2rem);
+    background: #f8f9fa;
+}
+
+/* Ogni review è una card che evita il break tra colonne */
+.reviews-list {
+    column-width: clamp(260px, 28vw, 350px);
+    column-gap: var(--layout-gap);
+}
+
+.reviews-list > * {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Wrapper stelle; usato sia in lettura che in input */
+.stars {
+    display: flex;
+    gap: 0.2rem;
+    margin: 0.5rem 0;
+}
+
+/* Icona singola interattiva per selezionare il voto */
+.star {
+    font-size: 1.5rem;
+    color: #ddd;
+    cursor: pointer;
+}
+
+.star.active {
+    color: #ffc107;
+}
+
+.review-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.rating-input {
+    margin-bottom: 1rem;
+}
+
+.rating-input label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+#review-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-family: inherit;
+    margin-bottom: 1rem;
+}
+
+#review-form button {
+    width: 100%;
+}
+
+/*
+   13. PAGINE DI AUTENTICAZIONE
+   — Layout centrato, box login/registrazione e CTA social
+*/
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: clamp(1.5rem, 5%, 2.5rem);
+}
+
+.login-container {
+    background: white;
+    padding: clamp(2rem, 6%, 3rem);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    max-width: 500px;
+    width: 100%;
+}
+
+.login-box, .register-box {
+    background: white;
+    padding: clamp(1.5rem, 5%, 2.25rem);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Bottone stile Google con icona a sinistra */
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.5rem, 3%, 0.75rem);
+    width: 100%;
+    padding: clamp(0.6rem, 3%, 0.75rem) clamp(1.2rem, 5%, 1.5rem);
+    background: white;
+    color: #3c4043;
+    border: 2px solid #dadce0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.google-btn:hover {
+    background: #f8f9fa;
+    border-color: #c6c9cc;
+    transform: translateY(-1px);
+}
+
+.google-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: clamp(1.2rem, 4%, 1.5rem) 0;
+    color: #666;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+}
+
+.divider span {
+    padding: 0 clamp(0.8rem, 3%, 1rem);
+    font-size: 14px;
+}
+
+.login-section {
+    margin-bottom: clamp(1.2rem, 4%, 1.5rem);
+}
+
+.login-section h3 {
+    font-size: 18px;
+    margin-bottom: clamp(0.9rem, 3%, 1rem);
+    color: #333;
+}
+
+.register-prompt {
+    text-align: center;
+    margin-top: clamp(1.5rem, 5%, 2rem);
+    padding-top: clamp(1.2rem, 4%, 1.5rem);
+    border-top: 1px solid #eee;
+}
+
+.register-prompt a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* Box che suggerisce credenziali demo nella pagina login */
+.demo-login {
+    background: #f8f9fa;
+    padding: clamp(1.2rem, 4%, 1.5rem);
+    border-radius: 10px;
+    margin-bottom: clamp(0.8rem, 3%, 1rem);
+}
+
+.demo-login h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.demo-login input,
+.demo-login select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+}
+
+.login-benefits {
+    list-style: none;
+    margin: 2rem 0;
+    padding: 0;
+}
+
+.login-benefits li {
+    padding: 0.5rem 0;
+}
+
+/* Sezione hero della dashboard (nome utente + ruolo) */
+.dashboard-header {
+    text-align: center;
+    padding: clamp(1.5rem, 4%, 2.5rem);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.user-role-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+.stat-number {
+    font-size: 2.5rem !important;
+    font-weight: bold;
+    color: #667eea;
+    margin: 1.5rem 0;
+}
+
+.dashboard-capabilities {
+    background: white;
+    padding: clamp(1.5rem, 4%, 2.5rem);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin-top: 2rem;
+}
+
+.dashboard-capabilities h3 {
+    color: #333;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Box "ricette in evidenza" riutilizzato in home e dashboard */
+.featured-recipes {
+    margin-top: 2rem;
+}
+
+.featured-recipes h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: clamp(1.5rem, 5%, 2rem);
+    font-size: 2rem;
+}
+
+/* Header contestuale usato nelle pagine elenco (titolo + CTA) */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: clamp(1.5rem, 5%, 2rem);
+    padding: clamp(0.8rem, 3%, 1rem) 0;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.content-header h2 {
+    color: #333;
+    margin: 0;
+}
+
+/* Footer scuro a piena larghezza */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: clamp(1.5rem, 4%, 2rem);
+    margin-top: 3rem;
+}
+
+/*
+   15. UTILITÀ VISIVE E STATI INTERATTIVI
+   — Placeholder immagini, pulsanti di rimozione e loader
+*/
+.recipe-card img[src*="placeholder"],
+.recipe-image img[src*="placeholder"] {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+}
+
+/* Pulsante flottante per rimuovere una ricetta dai preferiti */
+.remove-favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.remove-favorite-btn:hover {
+    background: rgba(220, 53, 69, 1);
+    transform: scale(1.1);
+}
+
+/* Placeholder testuale mostrato durante fetch */
+.loading {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/*
+   16. RESPONSIVE DESIGN
+   — Riduce column-count e riadatta layout per tablet/mobile
+*/
+@media (max-width: 1200px) {
+    .multi-column-4 { column-count: 3; }
+    .multi-column-masonry { column-count: 2; }
+    .recipes-grid { column-width: clamp(280px, 28vw, 300px); }
+}
+
+@media (max-width: 1100px) {
+    .filters-sidebar {
+        flex-basis: 240px;
+        width: min(100%, 240px);
+    }
+}
+
+@media (max-width: 992px) {
+    .multi-column-2,
+    .multi-column-3,
+    .multi-column-4 { column-count: 2; }
+    .recipes-grid {
+        column-width: clamp(240px, 45vw, 280px);
+        column-gap: clamp(1rem, 3.5%, 1.5rem);
+    }
+    .capabilities-grid {
+        column-width: clamp(200px, 40vw, 230px);
+    }
+    .recipe-times { column-count: 2; }
+    .form-row { column-count: 1; }
+    .recipe-content {
+        column-width: clamp(280px, 45vw, 360px);
+    }
+    .dashboard-sections {
+        grid-template-columns: repeat(auto-fit, minmax(clamp(220px, 45vw, 280px), 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: clamp(1rem, 4%, 1.5rem);
+    }
+    .multi-column,
+    .multi-column-2,
+    .multi-column-3,
+    .multi-column-4,
+    .multi-column-compact,
+    .multi-column-masonry,
+    .recipes-grid,
+    .capabilities-grid,
+    .admin-list,
+    .recipe-content,
+    .recipe-times,
+    .reviews-list {
+        column-count: 1;
+        column-width: auto;
+    }
+    .dashboard-sections {
+        grid-template-columns: 1fr;
+    }
+    
+    .recipes-page {
+        flex-direction: column;
+    }
+    
+    .filters-sidebar {
+        position: relative;
+        top: auto;
+        width: 100%;
+        flex: 1 1 auto;
+        padding: clamp(1rem, 4%, 1.25rem);
+    }
+    
+    .navbar {
+        flex-direction: column;
+        gap: clamp(0.75rem, 4%, 1rem);
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: clamp(0.5rem, 3%, 0.75rem);
+    }
+    
+    .content-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        align-items: stretch;
+        padding: clamp(0.8rem, 6%, 1rem);
+    }
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+        display: block;
+    }
+    #auth-links {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+    #auth-links a {
+        width: 100%;
+    }
+    .hero-section {
+        padding: 6% 5%;
+    }
+    .recipes-page {
+        padding: 6%;
+    }
+    .filters-sidebar {
+        padding: 6%;
+    }
+    .recipe-card img {
+        height: clamp(160px, 45vw, 200px);
+    }
+    .recipe-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: clamp(0.5rem, 4%, 0.75rem);
+    }
+    .ingredient-row {
+        grid-template-columns: 1fr;
+    }
+    .ingredient-row .remove-ingredient {
+        justify-self: end;
+    }
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .recipe-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #recipe-owner-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .login-container {
+        padding: 8%;
+    }
+    .login-box,
+    .register-box {
+        padding: 7%;
+    }
+    .dashboard {
+        padding: 6%;
+    }
+    .dashboard-card {
+        padding: 6%;
+    }
+    .dashboard-card > div {
+        font-size: 2rem;
+    }
+    .stat-number {
+        font-size: 2.2rem !important;
+    }
+    .dashboard-actions {
+        flex-direction: column;
+    }
+    .admin-page,
+    .form-container {
+        padding: 6%;
+    }
+    .reviews-section {
+        padding: 6%;
+    }
+}
+
+@media (max-width: 480px) {
+    :root { font-size: 14px; }
+    .hero-section h2 { font-size: 2rem; }
+    .recipe-header h1 { font-size: 1.8rem; }
+    main { padding: 6%; }
+}
+
+@media print {
+    .navbar,
+    .filters-sidebar,
+    .recipe-actions,
+    footer,
+    button {
+        display: none !important;
+    }
+    body { background: white; }
+}
+
+/*
+   17. ANIMAZIONI
+   — Effetti per notifiche, modali e feedback hover
+*/
+@keyframes slideIn {
+    from { transform: translateX(400px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(400px); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
